@@ -6,11 +6,11 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:brunch-20270424@joohyunfin.com
 DTSTAMP:20261108T000000Z
-DTSTART:20270425T010000Z
-DTEND:20270425T040000Z
-SUMMARY:Joohyun & Fin — Farewell Brunch
-DESCRIPTION:Farewell brunch. Venue to follow. All times are Seoul time (KST
- ).\nhttps://joohyunfin.com/
+DTSTART:20270425T040000Z
+DTEND:20270425T060000Z
+SUMMARY:Joohyun & Fin — Farewell Lunch
+DESCRIPTION:Farewell lunch. Venue to follow. All times are Seoul time (KST)
+ .\nhttps://joohyunfin.com/
 URL:https://joohyunfin.com/
 END:VEVENT
 END:VCALENDAR

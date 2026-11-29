@@ -26,18 +26,18 @@ const RSVP_EVENTS = [
   {
     key: 'afterparty', title: 'Joohyun & Fin — After Party', titleKo: '주현 & 핀 — 애프터 파티',
     start: '2027-04-24T19:00:00+09:00', end: '2027-04-25T01:00:00+09:00',
-    location: 'Pairing, 163-22 Hyehwa-dong, Jongno-gu, Seoul, South Korea',
-    locationKo: '페어링, 서울 종로구 혜화동 163-22',
-    description: 'After party at Pairing. All times are Seoul time (KST).',
-    descriptionKo: '페어링에서 열리는 애프터 파티. 모든 시간은 한국 시간입니다.'
-  },
-  {
-    key: 'brunch', title: 'Joohyun & Fin — Farewell Brunch', titleKo: '주현 & 핀 — 작별 브런치',
-    start: '2027-04-25T10:00:00+09:00', end: '2027-04-25T13:00:00+09:00',
     location: '',
     locationKo: '',
-    description: 'Farewell brunch. Venue to follow. All times are Seoul time (KST).',
-    descriptionKo: '작별 브런치. 장소는 추후 안내드립니다. 모든 시간은 한국 시간입니다.'
+    description: 'After party. Venue to follow. All times are Seoul time (KST).',
+    descriptionKo: '애프터 파티. 장소는 추후 안내드립니다. 모든 시간은 한국 시간입니다.'
+  },
+  {
+    key: 'brunch', title: 'Joohyun & Fin — Farewell Lunch', titleKo: '주현 & 핀 — 작별 점심',
+    start: '2027-04-25T13:00:00+09:00', end: '2027-04-25T15:00:00+09:00',
+    location: '',
+    locationKo: '',
+    description: 'Farewell lunch. Venue to follow. All times are Seoul time (KST).',
+    descriptionKo: '작별 점심. 장소는 추후 안내드립니다. 모든 시간은 한국 시간입니다.'
   }
 ];
 
@@ -285,7 +285,7 @@ function ownerNotification_(rsvp, guestMailed) {
   if (attending) {
     lines.push('Coming: ' + [rsvp.name].concat(rsvp.guestNames).join(', '));
     if (rsvp.afterparty) lines.push('After party: ' + (rsvp.afterparty === 'O' ? 'Yes' : 'No'));
-    if (rsvp.brunch) lines.push('Farewell brunch: ' + (rsvp.brunch === 'O' ? 'Yes' : 'No'));
+    if (rsvp.brunch) lines.push('Farewell lunch: ' + (rsvp.brunch === 'O' ? 'Yes' : 'No'));
   }
   if (rsvp.message) lines.push('Message: ' + rsvp.message);
   lines.push('Guest confirmation email: ' + (!rsvp.email ? 'Not requested (no email)' : guestMailed ? 'Sent' : 'Failed'));
