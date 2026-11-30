@@ -11,7 +11,7 @@ The site posts RSVPs to the owner's Google Apps Script web app. [Code.gs](Code.g
 
 ## Calendar behavior
 
-The confirmation card shows **Google Calendar** and **Apple / Outlook (.ics)** links beside each event the guest chose. The wedding appears for every attending guest. After party and brunch appear only when selected. Declined RSVPs receive no event links. No new calendar invitations are sent automatically.
+The confirmation card shows **Google Calendar** and **Apple / Outlook (.ics)** links beside each event the guest chose. The wedding appears for every attending guest. After party and farewell lunch appear only when selected. Declined RSVPs receive no event links. No new calendar invitations are sent automatically.
 
 Event times are stored as exact UTC instants corresponding to Seoul time. The `.ics` files live under `assets/calendar/en` and `assets/calendar/ko`. If an event time or venue changes, update `RSVP_EVENTS` in `Code.gs`, run `node scripts/generate-calendar-files.js` from the repository root, and publish both the site and a new Apps Script version. Guests who already saved an event will need a follow-up message; optional calendar links do not update their calendars automatically.
 
