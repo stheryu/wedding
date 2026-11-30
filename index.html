@@ -464,6 +464,27 @@ html{scroll-behavior:smooth}body{margin:0;background:#fff}
 .mb .send:disabled{opacity:.7;cursor:default}
 .mb [inert]{pointer-events:none}
 
+/* Keep navigation and nested columns usable between phone and desktop sizes. */
+@container (min-width:721px) and (max-width:1100px){
+  .mb>*{--pad:40px}
+  .mb .sec{padding:80px var(--pad)}
+  .mb .grid{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@container (max-width:1100px){
+  .mb .nav{justify-content:space-between;padding:18px 20px}
+  .mb .nav a,.mb .bar nav{display:none}
+  .mb .nav .menu,.mb .bar .menu{display:inline}
+  .mb .nav .lng{position:static}
+  .mb .bar{padding:8px 20px;gap:16px}
+  .mb .names-row{gap:10px}
+  .mb .names-row .clump:first-child,.mb .names-row .clump:last-child{display:none}
+  .mb .names-row .clump{transform:scale(.6);margin:0 -30px}
+  .mb .foot .n{font-size:clamp(24px,7.5cqi,64px)}
+  .mb[data-lang="ko"] .foot .n{font-size:clamp(30px,9cqi,58px)}
+}
+.mb .menu-panel{overflow-y:auto;justify-content:safe center;padding:64px 32px}
+.mb [data-menu]:focus-visible,.mb .menu-panel :focus-visible{outline:2px solid var(--deep);outline-offset:5px}
+
 </style>
 </head>
 <body>
@@ -844,8 +865,41 @@ cd();setInterval(cd,1000);
 /* ---------- tabs, menu, copy ---------- */
 root.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){root.querySelectorAll('[data-tab]').forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.dataset.tab).hidden=!on})})});
 var panel=document.getElementById('menu-panel');
-root.querySelectorAll('[data-menu]').forEach(function(m){m.addEventListener('click',function(){panel.hidden=false})});
-panel.addEventListener('click',function(e){if(e.target.closest('a,.x'))panel.hidden=true});
+var menuButtons=root.querySelectorAll('[data-menu]'),menuOpener=null,menuBackground=[],menuOverflow='';
+panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+function closeMenu(target){
+  panel.hidden=true;
+  menuBackground.forEach(function(item){item.el.inert=item.inert});
+  document.body.style.overflow=menuOverflow;
+  menuButtons.forEach(function(m){m.setAttribute('aria-expanded','false')});
+  var focusTarget=target||menuOpener;
+  if(focusTarget){if(target)target.tabIndex=-1;focusTarget.focus({preventScroll:true})}
+}
+menuButtons.forEach(function(m){
+  m.setAttribute('aria-controls','menu-panel');m.setAttribute('aria-expanded','false');
+  m.addEventListener('click',function(){
+    menuOpener=m;menuOverflow=document.body.style.overflow;
+    menuBackground=Array.prototype.filter.call(root.children,function(el){return el!==panel}).map(function(el){return {el:el,inert:el.inert}});
+    menuBackground.forEach(function(item){item.el.inert=true});
+    document.body.style.overflow='hidden';panel.hidden=false;
+    panel.setAttribute('aria-label',root.dataset.lang==='ko'?'메뉴':'Navigation');
+    menuButtons.forEach(function(button){button.setAttribute('aria-expanded','true')});
+    panel.querySelector('.x').focus();
+  });
+});
+panel.addEventListener('click',function(e){
+  var link=e.target.closest('a');
+  if(link)closeMenu(document.querySelector(link.getAttribute('href')));
+  else if(e.target.closest('.x'))closeMenu();
+});
+panel.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){e.preventDefault();closeMenu();return}
+  if(e.key!=='Tab')return;
+  var items=Array.prototype.filter.call(panel.querySelectorAll('button,a[href]'),function(el){return el.getClientRects().length>0&&!el.disabled});
+  var first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
 root.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var st=b.nextElementSibling;function done(ok){st.textContent=ok?'복사되었습니다.':'길게 눌러 직접 복사해 주세요: '+b.dataset.copy}
   try{navigator.clipboard.writeText(b.dataset.copy).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}})});
 
